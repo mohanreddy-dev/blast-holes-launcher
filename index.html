@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blast Holes</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#7a3e00">
+<meta name="apple-mobile-web-app-title" content="Blast Holes">
+<style>
+  body { margin: 0; font-family: -apple-system, Roboto, Arial, sans-serif; background: #f2f3f5; color: #1d1f23; text-align: center; }
+  header { background: #7a3e00; color: #fff; padding: 28px 16px 20px; }
+  header img { width: 96px; height: 96px; border-radius: 20px; border: 3px solid #fff; }
+  h1 { margin: 12px 0 0; font-size: 22px; }
+  main { padding: 20px 16px; max-width: 480px; margin: 0 auto; }
+  .btn { display: block; padding: 16px; font-size: 18px; border-radius: 10px; background: #7a3e00; color: #fff; font-weight: 600; text-decoration: none; }
+  .tip { margin-top: 20px; font-size: 15px; color: #555; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <img src="icon-192.png" alt="">
+  <h1>Blast Holes</h1>
+</header>
+<main>
+  <a class="btn" id="open" href="#">Open the app</a>
+  <p class="tip">To put the drill icon on your phone: in Chrome, tap the <b>⋮</b> menu, then <b>Add to Home screen</b>.</p>
+</main>
+<script>
+  // The one setting: the web app link from Apps Script (Deploy → Manage deployments), ending in /exec.
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbwLp846rgVc93P9Uyt91EDGze5nkvJkD1F_U1fBHSo-1pEXtXyK2gjXCSVihjFqpGPd/exec';
+  document.getElementById('open').href = APP_URL;
+  // Opened from the home-screen icon: go straight to the app.
+  if (/[?&]go=1/.test(location.search) && APP_URL.indexOf('http') === 0) location.replace(APP_URL);
+</script>
+</body>
+</html>
